@@ -98,7 +98,7 @@ export async function generatePaperSummary(
         strict: true,
         schema: summarySchema,
       },
-      verbosity: "low",
+      verbosity: "medium",
     },
     input: [
       {
