@@ -4,7 +4,10 @@ import { sanitizeText } from "@/lib/papersnap";
  * Extracts raw text from a PDF buffer and normalizes whitespace.
  */
 export async function extractPdfText(bytes: Uint8Array) {
-  const pdfParseModule = (await import("pdf-parse")) as unknown as {
+  const pdfParseModule = (await import(
+    // Import internal parser directly to avoid pdf-parse v1 entrypoint debug code
+    "pdf-parse/lib/pdf-parse.js"
+  )) as unknown as {
     default?: (buffer: Buffer | Uint8Array) => Promise<{ text?: string }>;
   };
   const pdfParse = pdfParseModule.default;
