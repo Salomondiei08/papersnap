@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PaperSnap
 
-## Getting Started
+PaperSnap is a polished web app that turns research paper PDFs into clean, shareable summary pages.
 
-First, run the development server:
+## Features
+
+- Upload a PDF (drag and drop)
+- Extract PDF text on the server (`pdf-parse`)
+- One OpenAI structured-output call for all summary sections
+- Public share page at `/d/[share_slug]`
+- Copy buttons for every section + share link button
+- Basic per-IP rate limiting
+- MySQL database persistence + optional Supabase Storage direct upload
+
+## Tech Stack
+
+- Next.js (App Router) + TypeScript + Tailwind CSS
+- Next.js API routes for backend processing
+- `pdf-parse` for PDF text extraction
+- OpenAI Responses API (structured JSON schema)
+- MySQL (`mysql2`)
+- Supabase Storage (optional, recommended on Vercel for larger uploads)
+
+## Environment Variables
+
+See `.env.example`.
+
+Required:
+
+- `DATABASE_URL` (MySQL connection URL)
+
+Optional:
+
+- `OPENAI_API_KEY` (server key; users can also paste a key directly in the UI)
+- `OPENAI_MODEL` (default `gpt-4.1-mini`)
+- `RATE_LIMIT_PER_MINUTE` (default `5`)
+
+Recommended for Vercel + 25MB PDFs:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET`
+
+## Local Development
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create `.env.local` from `.env.example` and fill values.
+
+3. Run the SQL schema in `mysql/schema.sql` against your MySQL database.
+
+4. Start dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## SQL Schema (MySQL / `documents`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See `mysql/schema.sql`.
 
-## Learn More
+## Deployment (Vercel + MySQL + optional Supabase Storage)
 
-To learn more about Next.js, take a look at the following resources:
+### 1. Create a MySQL database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Use Railway MySQL, PlanetScale, Aiven, or any MySQL 8+ provider.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create a MySQL database.
+2. Run `mysql/schema.sql`.
+3. Copy the MySQL connection string into `DATABASE_URL`.
 
-## Deploy on Vercel
+### 2. Create Supabase Storage bucket (recommended for 25MB uploads on Vercel)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Create a bucket (example: `paper-pdfs`).
+2. Set bucket name in `NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET`.
+3. Choose one read strategy for processing:
+   - Easiest MVP: make the bucket public (API downloads via public URL).
+   - More secure: keep bucket private and set `SUPABASE_SERVICE_ROLE_KEY` so the API can download server-side.
+4. Add a storage policy that allows anonymous upload to the bucket (MVP) or use authenticated/signed upload in a later iteration.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Minimal MVP policy SQL is provided in `supabase/storage-policies.sql`.
+
+### 3. Create OpenAI API key
+
+1. Generate an API key in the OpenAI dashboard.
+2. (Optional) Add it as `OPENAI_API_KEY` on the server.
+3. Users can also paste their own API key directly in the UI.
+4. Optionally set `OPENAI_MODEL`.
+
+### 4. Deploy to Vercel
+
+1. Push this repo to GitHub.
+2. In Vercel, click **Add New Project** and import the repo.
+3. In Vercel project settings, add environment variables:
+   - `DATABASE_URL`
+   - `OPENAI_API_KEY` (optional)
+   - `OPENAI_MODEL` (optional)
+   - `RATE_LIMIT_PER_MINUTE` (optional)
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET`
+   - `SUPABASE_SERVICE_ROLE_KEY` (optional but recommended if the bucket is private)
+4. Deploy.
+5. Open the deployed URL and test with a PDF.
+
+## Important Notes
+
+- The app supports direct browser upload to Supabase Storage (recommended on Vercel) and falls back to multipart upload to the Next.js API route for local dev.
+- Users can paste an OpenAI API key directly in the UI. The backend uses it for that request and does not persist it to MySQL.
+- Local PDF persistence is stored in `.local-uploads/` during development only.
+- The in-memory rate limiter is basic and resets on server restarts (good enough for MVP).
+
+## Scripts
+
+- `npm run dev`
+- `npm run build`
+- `npm run lint`
+- `npm run test`
