@@ -70,9 +70,9 @@ const summarySchema = {
 } as const;
 
 function getOpenAIClient(apiKeyOverride?: string) {
-  const apiKey = apiKeyOverride || process.env.OPENAI_API_KEY;
+  const apiKey = apiKeyOverride;
   if (!apiKey) {
-    throw new Error("OpenAI API key is missing. Add it in the UI or set OPENAI_API_KEY.");
+    throw new Error("OpenAI API key is required. Paste it in the app before processing.");
   }
 
   return new OpenAI({ apiKey });

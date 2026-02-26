@@ -179,6 +179,10 @@ export function UploadPanel() {
       setError("Choose a PDF first.");
       return;
     }
+    if (!openaiApiKey.trim()) {
+      setError("Paste your OpenAI API key before processing.");
+      return;
+    }
 
     setUiState("uploading");
     setMessage("Uploading your PDF...");
@@ -293,17 +297,17 @@ export function UploadPanel() {
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-4">
             <div className="flex items-center gap-2">
               <KeyRound className="h-4 w-4 text-[var(--accent)]" />
-              <h3 className="text-sm font-semibold">OpenAI API key (optional)</h3>
+              <h3 className="text-sm font-semibold">OpenAI API key (required)</h3>
             </div>
             <p className="mt-2 text-sm leading-6 text-[var(--muted-foreground)]">
-              Paste your key here to use your own quota. If left blank, PaperSnap
-              will use the server key (if configured).
+              Paste your OpenAI API key to run summarization. PaperSnap will ask for
+              it before processing every paper (or remember it locally if you choose).
             </p>
             <div className="mt-3 space-y-3">
               <label className="block">
                 <span className="mb-1.5 inline-flex items-center gap-1 text-xs font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
                   <Lock className="h-3.5 w-3.5" />
-                  API Key
+                  API Key (Required)
                 </span>
                 <input
                   type="password"
@@ -353,7 +357,11 @@ export function UploadPanel() {
           </div>
 
           <div className="flex flex-col gap-2 sm:flex-row">
-            <Button className="w-full sm:flex-1" type="submit" disabled={busy || !file}>
+            <Button
+              className="w-full sm:flex-1"
+              type="submit"
+              disabled={busy || !file || !openaiApiKey.trim()}
+            >
               {busy ? "Processing..." : "Generate shareable summary"}
             </Button>
             <Button

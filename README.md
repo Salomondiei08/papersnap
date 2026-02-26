@@ -31,7 +31,6 @@ Required:
 
 Optional:
 
-- `OPENAI_API_KEY` (server key; users can also paste a key directly in the UI)
 - `OPENAI_MODEL` (default `gpt-4.1-mini`)
 - `RATE_LIMIT_PER_MINUTE` (default `5`)
 
@@ -89,9 +88,8 @@ Minimal MVP policy SQL is provided in `supabase/storage-policies.sql`.
 ### 3. Create OpenAI API key
 
 1. Generate an API key in the OpenAI dashboard.
-2. (Optional) Add it as `OPENAI_API_KEY` on the server.
-3. Users can also paste their own API key directly in the UI.
-4. Optionally set `OPENAI_MODEL`.
+2. Users paste their own API key directly in the app UI before processing.
+3. Optionally set `OPENAI_MODEL` on the server.
 
 ### 4. Deploy to Vercel
 
@@ -99,7 +97,6 @@ Minimal MVP policy SQL is provided in `supabase/storage-policies.sql`.
 2. In Vercel, click **Add New Project** and import the repo.
 3. In Vercel project settings, add environment variables:
    - `DATABASE_URL`
-   - `OPENAI_API_KEY` (optional)
    - `OPENAI_MODEL` (optional)
    - `RATE_LIMIT_PER_MINUTE` (optional)
    - `NEXT_PUBLIC_SUPABASE_URL`
@@ -112,7 +109,7 @@ Minimal MVP policy SQL is provided in `supabase/storage-policies.sql`.
 ## Important Notes
 
 - The app supports direct browser upload to Supabase Storage (recommended on Vercel) and falls back to multipart upload to the Next.js API route for local dev.
-- Users can paste an OpenAI API key directly in the UI. The backend uses it for that request and does not persist it to MySQL.
+- Users must paste an OpenAI API key in the UI before processing. The backend uses it for that request and does not persist it to MySQL.
 - Local PDF persistence is stored in `.local-uploads/` during development only.
 - The in-memory rate limiter is basic and resets on server restarts (good enough for MVP).
 

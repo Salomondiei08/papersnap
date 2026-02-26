@@ -34,6 +34,9 @@ async function parsePayload(request: NextRequest): Promise<ProcessPayload> {
     if (!(file instanceof File)) {
       throw new Error("Missing PDF file.");
     }
+    if (!(typeof openaiApiKeyField === "string") || !openaiApiKeyField.trim()) {
+      throw new Error("OpenAI API key is required.");
+    }
 
     const bytes = new Uint8Array(await file.arrayBuffer());
     validatePdfUpload({
@@ -47,10 +50,7 @@ async function parsePayload(request: NextRequest): Promise<ProcessPayload> {
       mode: "multipart",
       filename: file.name,
       bytes,
-      openaiApiKey:
-        typeof openaiApiKeyField === "string" && openaiApiKeyField.trim()
-          ? openaiApiKeyField.trim()
-          : undefined,
+      openaiApiKey: openaiApiKeyField.trim(),
     };
   }
 

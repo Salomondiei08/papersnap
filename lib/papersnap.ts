@@ -7,7 +7,7 @@ const PDF_MAGIC_BYTES = [0x25, 0x50, 0x44, 0x46]; // %PDF
 export const ProcessStorageRequestSchema = z.object({
   filename: z.string().min(1).max(255),
   storagePath: z.string().min(1).max(500),
-  openaiApiKey: z.string().trim().min(20).max(300).optional(),
+  openaiApiKey: z.string().trim().min(20).max(300),
 });
 
 type ValidatePdfUploadInput = {
