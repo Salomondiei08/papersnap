@@ -1,17 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f6f2;
-  --surface: #ffffff;
-  --surface-muted: #eef2eb;
-  --surface-strong: #e6ede3;
-  --foreground: #161a15;
-  --muted-foreground: #5f6b5f;
-  --border: #dde4da;
-  --accent: #1f7a4d;
-  --accent-foreground: #effaf3;
-  --ring: #32a16b;
-  --shadow-soft: 0 1px 2px rgba(13, 18, 13, 0.04), 0 14px 40px rgba(13, 18, 13, 0.07);
+  --background: #0f1211;
+  --surface: #171b1a;
+  --surface-muted: #131715;
+  --surface-strong: #1d2320;
+  --foreground: #eef2ef;
+  --muted-foreground: #9aa6a0;
+  --border: #27302c;
+  --accent: #2bd67b;
+  --accent-strong: #1fbe6b;
+  --accent-soft: #cfffe4;
+  --accent-foreground: #07130d;
+  --ring: #36e58a;
+  --success: #49e38e;
+  --warning: #f5b942;
+  --danger: #ef5a5a;
+  --info: #5da9ff;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 46px rgba(0, 0, 0, 0.42);
+  --shadow-accent: 0 10px 30px rgba(43, 214, 123, 0.18);
 }
 
 @theme inline {
@@ -21,19 +28,26 @@
   --font-mono: "SFMono-Regular", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0f1411;
-    --surface: #171d19;
-    --surface-muted: #111713;
-    --surface-strong: #1d2620;
-    --foreground: #edf3ec;
-    --muted-foreground: #a8b3a7;
-    --border: #2a352d;
-    --accent: #2aa36b;
-    --accent-foreground: #09150e;
-    --ring: #39c27f;
-    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.25), 0 18px 40px rgba(0, 0, 0, 0.35);
+    --background: #f5f8f5;
+    --surface: #ffffff;
+    --surface-muted: #eef4ef;
+    --surface-strong: #e6eee8;
+    --foreground: #151a17;
+    --muted-foreground: #64726b;
+    --border: #d9e5dc;
+    --accent: #1f7a4d;
+    --accent-strong: #18623e;
+    --accent-soft: #dcf8e8;
+    --accent-foreground: #effaf3;
+    --ring: #2aa36b;
+    --success: #208d56;
+    --warning: #d89514;
+    --danger: #d94b4b;
+    --info: #2f7be5;
+    --shadow-soft: 0 1px 2px rgba(13, 18, 13, 0.04), 0 14px 40px rgba(13, 18, 13, 0.08);
+    --shadow-accent: 0 10px 30px rgba(31, 122, 77, 0.14);
   }
 }
 
@@ -46,8 +60,9 @@ body {
   color: var(--foreground);
   font-family: "Futura", var(--font-body), "Trebuchet MS", "Avenir Next", system-ui, sans-serif;
   background-image:
-    radial-gradient(circle at 8% -10%, rgba(42, 163, 107, 0.12), transparent 42%),
-    radial-gradient(circle at 92% 5%, rgba(31, 122, 77, 0.1), transparent 38%);
+    radial-gradient(circle at 8% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 44%),
+    radial-gradient(circle at 92% 5%, color-mix(in srgb, var(--accent-strong) 14%, transparent), transparent 42%),
+    radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--accent-soft) 4%, transparent), transparent 58%);
 }
 
 a {
@@ -56,6 +71,7 @@ a {
 
 ::selection {
   background: color-mix(in srgb, var(--accent) 24%, transparent);
+  color: var(--foreground);
 }
 
 .font-display {
